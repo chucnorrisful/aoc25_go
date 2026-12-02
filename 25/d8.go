@@ -1,6 +1,7 @@
-package main
+package _5
 
 import (
+	"aoc25"
 	"cmp"
 	"math"
 	"slices"
@@ -23,7 +24,7 @@ func (pt *point) dist(pt2 *point) float64 {
 
 func d8() {
 	ver := 1
-	input := readFileAsLines(8, ver)
+	input := main.readFileAsLines(8, ver)
 	setStepsPt1 := 10 //
 	if ver == 1 {
 		setStepsPt1 = 1000
@@ -117,7 +118,7 @@ func d8() {
 		k++
 	}
 
-	p(r, aggPt1)
-	p(d, points[pt1ID], points[pt2ID])
-	p(r, points[pt1ID].x*points[pt2ID].x)
+	main.p(main.r, aggPt1)
+	main.p(main.d, points[pt1ID], points[pt2ID])
+	main.p(main.r, points[pt1ID].x*points[pt2ID].x)
 }

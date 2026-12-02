@@ -1,13 +1,14 @@
-package main
+package _5
 
 import (
+	"aoc25/helpers"
 	"math"
 	"strconv"
 	"strings"
 )
 
 func d2() {
-	input := readFileAsLines(2, 1)
+	input := helpers.ReadFileAsLines(2, 1)
 
 	agg := 0
 	agg2 := 0
@@ -30,8 +31,8 @@ func d2() {
 
 	}
 
-	p(r, agg)
-	p(r, agg2)
+	helpers.P(helpers.R, agg)
+	helpers.P(helpers.R, agg2)
 }
 
 func isSymmetricNumber(i int) bool {

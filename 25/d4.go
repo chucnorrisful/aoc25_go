@@ -1,7 +1,9 @@
-package main
+package _5
+
+import "aoc25/helpers"
 
 func d4() {
-	input := readFileAsLines(4, 1)
+	input := helpers.ReadFileAsLines(4, 1)
 
 	yBound := len(input)
 	xBound := len(input[0])
@@ -87,7 +89,7 @@ func d4() {
 		cntSt3NbAll += cntSt3Nb
 	}
 
-	p(d, iter)
-	p(r, pt1Cnt)
-	p(r, cntSt3NbAll)
+	helpers.P(helpers.D, iter)
+	helpers.P(helpers.R, pt1Cnt)
+	helpers.P(helpers.R, cntSt3NbAll)
 }

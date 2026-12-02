@@ -1,12 +1,13 @@
-package main
+package _5
 
 import (
+	"aoc25"
 	"math"
 )
 
 func d3() {
 
-	input := readFileAsLines(3, 1)
+	input := main.readFileAsLines(3, 1)
 
 	agg := 0
 	agg2 := 0
@@ -20,8 +21,8 @@ func d3() {
 		agg2 += highestNJoltage(bank, 12)
 	}
 
-	p(r, agg)
-	p(r, agg2)
+	main.p(main.r, agg)
+	main.p(main.r, agg2)
 }
 
 func highestNJoltage(bank []byte, n int) int {

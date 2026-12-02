@@ -1,12 +1,13 @@
-package main
+package _5
 
 import (
+	"aoc25"
 	"strconv"
 	"strings"
 )
 
 func d6() {
-	input := readFileAsLines(6, 1)
+	input := main.readFileAsLines(6, 1)
 
 	rows := make([][]int, len(input)-1)
 	for i, _ := range rows {
@@ -56,7 +57,7 @@ func d6() {
 		agg += innerAgg
 	}
 
-	p(r, agg)
+	main.p(main.r, agg)
 
 	currentOp := mul
 	opSet := false
@@ -97,5 +98,5 @@ func d6() {
 
 	totalAgg += groupAgg
 
-	p(r, totalAgg)
+	main.p(main.r, totalAgg)
 }

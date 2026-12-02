@@ -1,9 +1,12 @@
-package main
+package _5
 
-import "strings"
+import (
+	"aoc25"
+	"strings"
+)
 
 func d7() {
-	input := readFileAsLines(7, 1)
+	input := main.readFileAsLines(7, 1)
 
 	grid := make([][]int, len(input))
 	for i, _ := range grid {
@@ -39,6 +42,6 @@ func d7() {
 		timelineCnt += tls
 	}
 
-	p(r, totalSplitCnt)
-	p(r, timelineCnt)
+	main.p(main.r, totalSplitCnt)
+	main.p(main.r, timelineCnt)
 }

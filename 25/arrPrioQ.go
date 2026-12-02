@@ -1,4 +1,4 @@
-package main
+package _5
 
 // see https://github.com/chucnorrisful/vEB/blob/main/arrPrioQ.go
 

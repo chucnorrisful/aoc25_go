@@ -1,11 +1,12 @@
-package main
+package _5
 
 import (
+	"aoc25"
 	"strconv"
 )
 
 func d1() {
-	input := readFileAsLines(1, 1)
+	input := main.readFileAsLines(1, 1)
 
 	zCnt1 := 0
 	zCnt2 := 0
@@ -36,6 +37,6 @@ func d1() {
 		}
 	}
 
-	p(r, zCnt1)
-	p(r, zCnt2)
+	main.p(main.r, zCnt1)
+	main.p(main.r, zCnt2)
 }

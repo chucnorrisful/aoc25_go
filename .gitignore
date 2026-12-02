@@ -1,3 +1,6 @@
 inputs/*
 *.exe
 .idea
+25/inputs_25
+26/inputs_26
+*.txt

@@ -1,12 +1,13 @@
-package main
+package _5
 
 import (
+	"aoc25"
 	"strconv"
 	"strings"
 )
 
 func d5() {
-	input := readFileAsLines(5, 1)
+	input := main.readFileAsLines(5, 1)
 
 	ins, outs := make([]int, 0), make([]int, 0)
 	ings := make([]int, 0)
@@ -40,7 +41,7 @@ func d5() {
 	v := new(ArrPrioQ)
 	v.Init(maxNum, false)
 
-	p(d, "init prioq")
+	main.p(main.d, "init prioq")
 
 	inOutLk := make(map[int]int)
 	for _, in := range ins {
@@ -56,7 +57,7 @@ func d5() {
 	for _, out := range outs {
 		v.Insert(out + 1)
 	}
-	p(d, "filled prioq")
+	main.p(main.d, "filled prioq")
 
 	spoiledLk := make(map[int]int)
 	ptr := 0
@@ -84,6 +85,6 @@ func d5() {
 		}
 	}
 
-	p(r, goodCnt)
-	p(r, gooderCnt)
+	main.p(main.r, goodCnt)
+	main.p(main.r, gooderCnt)
 }
