@@ -12,5 +12,5 @@ func main() {
 		fmt.Printf("\n%v elapsed\n", time.Since(st))
 	}()
 
-	_6.D1()
+	_6.D2()
 }
