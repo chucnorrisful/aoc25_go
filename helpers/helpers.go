@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-const Results = false
+const Results = true
 const Verbose = true
 
 func ReadFileAsLines(day, ver int) []string {
