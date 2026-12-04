@@ -2,15 +2,12 @@ package _6
 
 import (
 	"aoc25/helpers"
-	"fmt"
 	"slices"
 	"strings"
 )
 
 func D2() {
 	inp := helpers.ReadFileAsLines(2, 1)[0]
-	//inp = "vrvbvg"
-
 	wps := "roygbv"
 
 	execPrg := func(prg string) int {
@@ -25,10 +22,8 @@ func D2() {
 			} else {
 				agg = 6 - ind + next
 			}
-			acc += agg
-			//fmt.Println(ind, next, agg, acc)
-
 			ind = next
+			acc += agg
 		}
 		return acc
 	}
@@ -49,8 +44,57 @@ func D2() {
 		return bInd - aInd
 	})
 
-	//fmt.Println(string(reInp))
+	helpers.P(helpers.R, execPrg(inp))           //PT1
+	helpers.P(helpers.R, execPrg(string(reInp))) //PT2
+}
 
-	fmt.Println(execPrg(inp))
-	fmt.Println(execPrg(string(reInp)))
+func D2_Mat() {
+	var matrix = [][]string{
+		{"ro", "oy", "yg", "gb", "bv", "vr"}, // 1
+		{"ry", "og", "yb", "gv", "br", "vo"}, // 2
+		{"rg", "ob", "yv", "gr", "bo", "vy"}, // 3
+		{"rb", "ov", "yr", "go", "by", "vg"}, // 4
+		{"rv", "or", "yo", "gy", "bg", "vb"}, // 5
+		{"rr", "oo", "yy", "gg", "bb", "vv"}, // 6
+	}
+
+	chars := []byte(helpers.ReadFileAsLines(2, 1)[0])
+
+	walk := func(chars []byte) int {
+		if len(chars) == 0 {
+			return 0
+		}
+
+		// Build lookup map
+		m := make(map[string]int)
+		for i, row := range matrix {
+			for _, val := range row {
+				m[val] = i + 1
+			}
+		}
+
+		// Build pair keys starting from 'r'
+		keys := make([]string, 0, len(chars))
+		keys = append(keys, "r"+string(chars[0]))
+		for i := 0; i < len(chars)-1; i++ {
+			keys = append(keys, string(chars[i])+string(chars[i+1]))
+		}
+
+		// Sum walked distance
+		walkedDist := 0
+		for _, key := range keys {
+			walkedDist += m[key]
+		}
+		return walkedDist
+	}
+
+	// Teil 1
+	helpers.P(helpers.R, "Teil 1:", walk(chars))
+
+	// Teil 2
+	order := "rvbgyo"
+	slices.SortFunc(chars, func(a, b byte) int {
+		return strings.Index(order, string(a)) - strings.Index(order, string(b))
+	})
+	helpers.P(helpers.R, walk(chars))
 }
